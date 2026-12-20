@@ -1,1 +1,1 @@
-print(“English Everyday automation started!”)
+print("English Everyday automation started!")
