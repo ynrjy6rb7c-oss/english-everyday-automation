@@ -7,13 +7,29 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - run: pip install -r requirements.txt
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
 
-      - run: python main.py
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Create video
+        run: python main.py
+
+      - name: Save video
+        uses: actions/upload-artifact@v4
+        with:
+          name: english-everyday-video
+          path: output/english_everyday.mp4
